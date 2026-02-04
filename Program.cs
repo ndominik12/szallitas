@@ -15,5 +15,37 @@ class Program
         }
 
         Console.WriteLine("A tárgyak tömegének összege: " + ossztomeg + " kg");
+
+        Console.WriteLine("3. feladat");
+
+        int[] dobozok = new int[tomegek.Length];
+        int dobozIndex = 0;
+        int aktualis = 0;
+
+        for (int i = 0; i < tomegek.Length; i++)
+        {
+            if (aktualis + tomegek[i] <= 20)
+            {
+                aktualis += tomegek[i];
+            }
+            else
+            {
+                dobozok[dobozIndex] = aktualis;
+                dobozIndex++;
+                aktualis = tomegek[i];
+            }
+        }
+
+        dobozok[dobozIndex] = aktualis;
+        dobozIndex++;
+
+        Console.Write("A dobozok tartalmának tömege (kg): ");
+        for (int i = 0; i < dobozIndex; i++)
+        {
+            Console.Write(dobozok[i] + " ");
+        }
+
+        Console.WriteLine();
+        Console.WriteLine("A szükséges dobozok száma: " + dobozIndex);
     }
 }
